@@ -1,0 +1,566 @@
+\documentclass[12pt,reqno]{article}
+
+\usepackage[usenames]{color}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amscd}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fullpage}
+\usepackage{float}
+\usepackage{latexsym}
+\usepackage{iftex}
+\usepackage{ifpdf}
+
+\definecolor{webgreen}{rgb}{0,.5,0}
+\definecolor{webbrown}{rgb}{.6,0,0}
+
+\usepackage[colorlinks=true,
+linkcolor=webgreen,
+filecolor=webbrown,
+citecolor=webgreen]{hyperref}
+
+\ifPDFTeX\ifpdf\else\usepackage{breakurl}\fi\fi
+
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{.1in}
+\setlength{\evensidemargin}{.1in}
+\setlength{\topmargin}{-.1in}
+\setlength{\textheight}{8.4in}
+
+\newcommand{\seqnum}[1]{\href{https://oeis.org/#1}{\rm \underline{#1}}}
+\newcommand{\C}{{\mathcal C}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\Prime}{{\mathcal P}}
+
+\begin{document}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{center}
+\vskip 1cm{\LARGE\bf
+Short-Interval Cyclic Numbers, Multiplicative Counterexamples, \\
+and Resolutions of Conjectures of Cohen
+}
+\vskip 1cm
+\large
+Ayoub Ighachen \\
+Morocco \\
+\href{mailto:ighachen.ayoub@gmail.com}{\tt ighachen.ayoub@gmail.com} \\
+\end{center}
+
+\vskip .2 in
+
+\begin{abstract}
+A positive integer $n$ is called \emph{cyclic} if every group of order $n$ is cyclic, or equivalently, by Szele's theorem, if $\gcd(n, \varphi(n)) = 1$. Let $c_1 < c_2 < c_3 < \cdots$ denote the sequence of cyclic numbers (\seqnum{A003277}). Recently, Campbell and Cohen proved under the Riemann Hypothesis that $c_{n+1} - c_n = o(\sqrt{n}\log^{3/2} n)$, and Cohen proposed a broad collection of conjectures extending classical prime-number inequalities to cyclic numbers.
+
+In this paper, we first prove unconditionally that there exists an absolute constant $\kappa_0 > 0$ such that every short interval $(x - x^{0.45}, x]$ with $x$ sufficiently large contains at least $\kappa_0 x^{0.45}/\log x$ cyclic numbers. This follows by combining the short-interval weighted sieve of Iwaniec and Laborde for $P_2$ numbers (integers $m \ge 2$ with at most two prime factors, counted with multiplicity) with an elementary counting lemma showing that at most $O(x^{0.36})$ integers in $(x - x^{0.45}, x]$ with smallest prime factor $\ge x^{0.09}$ are either non-squarefree or non-cyclic $P_2$ numbers. As a consequence, $c_{n+1} - c_n < c_{n+1}^{0.45}$ for all sufficiently large $n$, unconditionally improving the RH-conditional gap bound of Campbell and Cohen strictly below the square-root barrier. This settles completely Cohen's Conjectures~24 ($k$-fold Brocard) and~46 (generalized power-difference limit, strengthened to all $t \in (0, 0.55)$), as well as the existential assertions of Conjectures~47 and~49, and yields asymptotic proofs of Conjectures~6, 7, 19 (existence), 23, 25, 44, and~50.
+
+Second, we give complete, unconditional proofs for all $n$ of Cohen's additive Conjectures~54 ($c_n + c_{n+1} > c_{n+2}$ for $n > 2$) and~56 ($c_n + c_{n+1} + c_{n+2} > c_{n+3} + c_{n+4}$ for $n > 9$). Third, we disprove Cohen's multiplicative Panaitopol analog (Conjecture~59): we prove that $c_{3n} > c_3 c_n$ holds for infinitely many $n \ge 3$ (and computationally for all $3 \le n \le 484{,}521$, refuting Conjecture~59 already at $(3,4)$), exhibit eight missed exceptions $(4, h)$ for $4 \le h \le 11$ (as well as equality at $(5,7)$), and prove a rectified theorem establishing that $c_{mn} < c_m c_n$ holds for all $4 \le m \le n$ with at most finitely many exceptions. Finally, we prove Cohen's limiting ratio Conjectures~60 (Vrba) and~61 (Hassani).
+\end{abstract}
+
+
+\section{Introduction}
+
+A positive integer $n$ is called a \emph{cyclic number} if every group of order $n$ is cyclic. By a theorem of Szele \cite{Szele1947}, $n$ is cyclic if and only if
+\[
+  \gcd(n, \varphi(n)) = 1,
+\]
+where $\varphi$ denotes Euler's totient function. Equivalently, $n$ is cyclic if and only if:
+\begin{enumerate}
+  \item $n$ is squarefree ($p^2 \nmid n$ for every prime $p$), and
+  \item for all distinct primes $p, q \mid n$, one has $p \nmid (q - 1)$.
+\end{enumerate}
+Let $\C = \{c_1 < c_2 < c_3 < \cdots\}$ denote the sequence of cyclic numbers (\seqnum{A003277} in the On-Line Encyclopedia of Integer Sequences \cite{OEIS}):
+\[
+  \C = \{1, 2, 3, 5, 7, 11, 13, 15, 17, 19, 23, 29, 31, 33, 35, 37, \dots\}.
+\]
+Let $\Prime = \{p_1 < p_2 < \cdots\}$ denote the set of prime numbers (\seqnum{A000040}). Every prime is cyclic, whereas every even integer greater than $2$ is non-cyclic (if $n = 2m$ with $m > 1$, then either $4 \mid n$ or $m$ has an odd prime factor $q$ satisfying $2 \mid (q-1)$). Let $C(x) := \#\{c \in \C : c \le x\}$ denote the counting function of cyclic numbers. Erd\H{o}s \cite{Erdos1948} proved the asymptotic formula
+\begin{equation}\label{eq:Erdos}
+  C(x) \sim \frac{e^{-\gamma} x}{\log\log\log x} \qquad (x \to \infty),
+\end{equation}
+where $\gamma = 0.5772156649\dots$ is the Euler--Mascheroni constant, which is equivalent to
+\begin{equation}\label{eq:cn_asymp}
+  c_n \sim e^{\gamma} n \log\log\log n \qquad (n \to \infty).
+\end{equation}
+Pollack \cite{Pollack2022} refined \eqref{eq:Erdos} to a full asymptotic expansion in negative powers of $\log\log\log x$.
+
+Motivated by the inclusion $\Prime \subset \C$, Campbell and Cohen \cite{CampbellCohen2025} studied moments and gaps of cyclic numbers, proving under the Riemann Hypothesis (RH) that the consecutive cyclic gap $d_n := c_{n+1} - c_n$ satisfies
+\begin{equation}\label{eq:CampbellCohenRH}
+  d_n = o\!\left(\sqrt{p_n}\log p_n\right) = o\!\left(\sqrt{n}\log^{3/2} n\right) \qquad (n \to \infty).
+\end{equation}
+Shortly afterward, Cohen \cite{Cohen2025} compiled a comprehensive list of conjectures adapting classical prime-number theorems and conjectures to $\C$ and to Sophie Germain cyclic numbers, disproving the cyclic analog of the second Hardy--Littlewood conjecture and inviting proofs or disproofs of the remaining statements. Subsequent contributions include Pomerance \cite{Pomerance2026}, who proved asymptotic formulas for twin cyclics and cyclic Goldbach representations and established results for admissible cyclic $k$-tuples, cyclic triplets $n, n+2, n+4$, and Sophie Germain cyclic numbers (while explicitly remarking \cite[p.~6]{Pomerance2026} that Cohen's short-interval conjectures, such as cyclic numbers between consecutive squares, appear more difficult), and Ibarra \cite{Ibarra2026}, who disproved Cohen's Conjecture~66 on subadditivity for Sophie Germain cyclic numbers with an explicit Lean~4-verified counterexample.
+
+In the present paper, we resolve a substantial further group of Cohen's conjectures (using the exact numbering of \cite{Cohen2025}, where theorems, remarks, and conjectures share a single counter):
+\begin{itemize}
+  \item In Section~\ref{sec:short_intervals}, we prove an elementary counting lemma (Lemma~\ref{lem:noncyclic_P2}) and combine it with the short-interval $P_2$ sieve of Iwaniec and Laborde \cite{IwaniecLaborde1981} to establish Theorem~\ref{thm:short_interval}: every sufficiently large interval $(x - x^{0.45}, x]$ contains $\gg x^{0.45}/\log x$ cyclic numbers. This unconditionally improves \eqref{eq:CampbellCohenRH} to $c_{n+1} - c_n < c_{n+1}^{0.45}$ and resolves completely Conjectures~24 and~46 (extended to all $t \in (0, 0.55)$), the general existential parts of Conjectures~47 and~49, and asymptotically Conjectures~6, 7, 19 (existence), 23, 25, 44, and~50 (Corollary~\ref{cor:domino}).
+  \item In Section~\ref{sec:additive}, we prove unconditionally for \emph{all} $n$ Conjecture~54 (Theorem~\ref{thm:Ishikawa}) and Conjecture~56 (Theorem~\ref{thm:sum3vs2}).
+  \item In Section~\ref{sec:panaitopol}, we disprove Conjecture~59 (the cyclic Panaitopol analog) and establish its rectified form (Theorem~\ref{thm:Panaitopol}).
+  \item In Section~\ref{sec:limits}, we prove Conjectures~60 and~61 (Theorem~\ref{thm:VrbaHassani}).
+\end{itemize}
+Table~\ref{tab:summary} summarizes all resolutions obtained in this paper.
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.98in}@{\hspace{0.10in}}>{\raggedright\arraybackslash}p{1.28in}@{\hspace{0.10in}}>{\raggedright\arraybackslash}p{2.35in}@{\hspace{0.10in}}>{\raggedright\arraybackslash}p{1.55in}@{}}
+\toprule
+Conj.~\cite{Cohen2025} & Name & Statement for $\C$ & Resolution \\
+\midrule
+24 & $k$-fold Brocard & $\forall k,\,\exists N_B(k): \#(\C \cap (c_n^2, c_{n+1}^2)) \ge k$ ($\forall n \ge N_B(k)$) & Proved (Cor.~\ref{cor:domino}) \\
+46 & Gen.\ difference & $\lim_{n\to\infty}(c_{n+1}^t - c_n^t) = 0$, $t \in (0, 1/2]$ & Proved for $t \in (0, 0.55)$ (Cor.~\ref{cor:domino}) \\
+47 & Visser (general) & $\forall \varepsilon \in (0, 1/2),\,\exists N(\varepsilon): \sqrt{c_{n+1}} - \sqrt{c_n} < \varepsilon$ ($n > N(\varepsilon)$) & Proved for all $\varepsilon > 0$ (Cor.~\ref{cor:domino}) \\
+49 & KMSZ (general) & $\forall k \in \mathbb{Z},\,\exists N(k): d_n < \sqrt{c_n} + k$ ($n > N(k)$) & Proved (Cor.~\ref{cor:domino}) \\
+6, 7, 19 (exist.) & Legendre, Desboves, Oppermann & $\ge 1$ and $\ge 2$ cyclics in $(n^2,(n+1)^2)$; cyclics in $(n^2-n, n^2)$, $(n^2, n^2+n)$ & Proved for large $n$ (Cor.~\ref{cor:domino}) \\
+23 & Brocard & $\#(\C \cap (c_n^2, c_{n+1}^2)) \ge 6$ ($n > 2$) & Proved for large $n$ (Cor.~\ref{cor:domino}) \\
+25, 44, 50 & Schinzel~$P_1$, Andrica, Carneiro & $d_n \le \sqrt{c_n}$; $\sqrt{c_{n+1}}-\sqrt{c_n} < 1$; $d_n < \frac{22}{25}\sqrt{c_n}\log c_n$ & Proved for large $n$ (Cor.~\ref{cor:domino}) \\
+54 & Ishikawa & $c_n + c_{n+1} > c_{n+2}$ ($n > 2$) & Proved for all $n > 2$ (Thm.~\ref{thm:Ishikawa}) \\
+56 & Sum-3 vs.\ Sum-2 & $c_n+c_{n+1}+c_{n+2} > c_{n+3}+c_{n+4}$ ($n > 9$) & Proved for all $n > 9$ (Thm.~\ref{thm:sum3vs2}) \\
+59 & Panaitopol & $c_{mn} < c_m c_n$ ($3 \le m \le n$, exc.\ $(3,3)$, $(5,h)$) & Disproved ($m=3, 4$, eq.\ at $(5,7)$); rectified (Thm.~\ref{thm:Panaitopol}) \\
+60 & Vrba & $c_n / (\prod_{j=1}^n c_j)^{1/n} \to e$ & Proved (Thm.~\ref{thm:VrbaHassani}) \\
+61 & Hassani & $(\frac{1}{n}\sum_{j=1}^n c_j) / (\prod_{j=1}^n c_j)^{1/n} \to e/2$ & Proved (Thm.~\ref{thm:VrbaHassani}) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of conjectures of Cohen \cite{Cohen2025} resolved or disproved in this paper.}
+\label{tab:summary}
+\end{table}
+
+
+\section{Unconditional cyclic numbers in short intervals}\label{sec:short_intervals}
+
+For any integer $m \ge 2$, let $\Omega(m)$ denote the total number of prime factors of $m$ counted with multiplicity, and let $P^-(m)$ denote the smallest prime factor of $m$. Recall that a $P_2$ number is an integer $m \ge 2$ with $\Omega(m) \le 2$ (i.e., either a prime or a product of two primes, not necessarily distinct).
+
+Our main observation is that almost every $P_2$ integer without very small prime factors in a short interval $(x - H, x]$ is automatically cyclic.
+
+\begin{lemma}\label{lem:noncyclic_P2}
+Let $x \ge 10$, $1 \le H \le x/2$, and $z \ge 2$. Let $\mathcal{N}_2^*(x - H, H; z)$ denote the number of integers $m \in (x - H, x]$ with $P^-(m) \ge z$ that are either (a) non-squarefree, or (b) squarefree, non-cyclic, and satisfy $\Omega(m) = 2$. Then
+\begin{equation}\label{eq:N2_bound}
+  \mathcal{N}_2^*(x - H, H; z) \;\le\; \frac{4H}{z} + 4 x^{1/3} + 4 H x^{-1/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We bound cases~(a) and~(b) separately by splitting at the threshold $x^{1/3}$. Throughout, for $z \ge 2$ we use $\sum_{n = \lceil z \rceil}^{\infty} n^{-2} \le \lceil z \rceil^{-2} + \int_{\lceil z \rceil}^{\infty} t^{-2}\,dt \le z^{-2} + z^{-1} \le 2/z$, and for $T := \lfloor x^{1/3} \rfloor$ we use $\sum_{t=1}^{T} t^{-1/2} \le \int_0^T t^{-1/2}\,dt = 2\sqrt{T} \le 2 x^{1/6}$.
+
+\medskip
+\noindent\emph{Case 1: $m \in (x - H, x]$ is non-squarefree with $P^-(m) \ge z$.}
+Then $m = k p^2$ for some prime $p \ge z$ and integer $k \ge 1$.
+
+\smallskip
+\noindent\emph{Subcase 1a: $z \le p \le x^{1/3}$.}
+For a fixed prime $p$, $k = m/p^2$ lies in $(\frac{x - H}{p^2}, \frac{x}{p^2}]$ (length $H/p^2$), giving at most $\frac{H}{p^2} + 1$ choices for $k$. Summing over $z \le p \le x^{1/3}$ contributes at most $\frac{2H}{z} + x^{1/3}$.
+
+\smallskip
+\noindent\emph{Subcase 1b: $p > x^{1/3}$.}
+Since $k p^2 = m \le x$ and $p^2 > x^{2/3}$, we have $1 \le k \le T := \lfloor x^{1/3} \rfloor$. For a fixed $k \in [1, T]$, the integer $p = \sqrt{m/k}$ lies in $\big(\sqrt{(x - H)/k}, \sqrt{x/k}\big]$, an interval of length
+\[
+  \sqrt{\frac{x}{k}} - \sqrt{\frac{x - H}{k}}
+  = \frac{H}{\sqrt{k}\big(\sqrt{x} + \sqrt{x - H}\big)}
+  \le \frac{H}{2\sqrt{k(x - H)}}
+  \le \frac{H}{\sqrt{2 k x}},
+\]
+as $x - H \ge x/2$. This interval contains at most $1 + \frac{H}{\sqrt{2 k x}}$ integers. Summing over $1 \le k \le T$ yields at most
+\[
+  \sum_{k=1}^{T} \left(1 + \frac{H}{\sqrt{2 k x}}\right)
+  \le x^{1/3} + \sqrt{2}\, H x^{-1/3}
+  \le x^{1/3} + 2 H x^{-1/3}.
+\]
+Thus Case~1 contributes at most $\frac{2H}{z} + 2 x^{1/3} + 2 H x^{-1/3}$.
+
+\medskip
+\noindent\emph{Case 2: $m \in (x - H, x]$ is squarefree, non-cyclic, $\Omega(m) = 2$, and $P^-(m) \ge z$.}
+By Szele's criterion, $m = pq$ for primes $z \le p < q$ with $p \mid (q - 1)$.
+
+\smallskip
+\noindent\emph{Subcase 2a: $z \le p \le x^{1/3}$.}
+For a fixed prime $p$ in this range, $q = m/p$ belongs to $\left(\frac{x - H}{p}, \frac{x}{p}\right]$ (length $H/p$) and satisfies $q \equiv 1 \pmod p$. Any half-open real interval of length $L$ contains at most $\lfloor L/p \rfloor + 1 \le L/p + 1$ integers in a given residue class modulo $p$, so there are at most $\frac{H}{p^2} + 1$ possibilities for $q$. Summing over $z \le p \le x^{1/3}$ contributes at most $\frac{2H}{z} + x^{1/3}$.
+
+\smallskip
+\noindent\emph{Subcase 2b: $x^{1/3} < p < q$.}
+Write $q = 1 + t p$ for a positive integer $t$. Then $m = t p^2 + p \in (x - H, x]$. Because $p > x^{1/3}$ and $t p^2 < m \le x$, we have $1 \le t \le T := \lfloor x^{1/3} \rfloor$.
+
+Fix an integer $t \in [1, T]$, and define $f_t(u) := t u^2 + u$ for $u > 0$. Let $K_t$ be the number of integers $u > x^{1/3}$ such that $f_t(u) \in (x - H, x]$. If $K_t \le 1$, then $K_t \le 1 + \frac{H}{\sqrt{t x}}$ holds trivially. Suppose now that $K_t \ge 2$, and list these integers as $u_1 < \cdots < u_{K_t}$. Since $x \ge 10$, every $u \in [u_1, u_{K_t}]$ satisfies $u > x^{1/3} > 1$, so $u < u^2 \le t u^2$, and since $f_t$ is strictly increasing, $f_t(u) \ge f_t(u_1) > x - H \ge x/2$. Thus $2 t u^2 > t u^2 + u > x/2$, giving $u > \frac{1}{2}\sqrt{x/t}$ and hence
+\[
+  f_t'(u) = 2 t u + 1 > \sqrt{t x} \qquad \text{for all } u \in [u_1, u_{K_t}].
+\]
+By the Mean Value Theorem on $[u_1, u_{K_t}]$, $H > f_t(u_{K_t}) - f_t(u_1) > (u_{K_t} - u_1)\sqrt{t x} \ge (K_t - 1)\sqrt{t x}$, so $K_t \le 1 + \frac{H}{\sqrt{t x}}$. Summing over $1 \le t \le T$ yields at most
+\[
+  \sum_{t=1}^{T} \left(1 + \frac{H}{\sqrt{t x}}\right) \le x^{1/3} + 2 H x^{-1/3}.
+\]
+Thus Case~2 contributes at most $\frac{2H}{z} + 2 x^{1/3} + 2 H x^{-1/3}$.
+
+Adding Cases~1 and~2 yields \eqref{eq:N2_bound}.
+\end{proof}
+
+We now combine Lemma~\ref{lem:noncyclic_P2} with the weighted sieve theorem of Iwaniec and Laborde \cite{IwaniecLaborde1981} (see also Halberstam, Heath-Brown, and Richert \cite{HalberstamHeathBrownRichert1981} for $\theta = 0.455$).
+
+\begin{theorem}\label{thm:short_interval}
+There exists an absolute constant $\kappa_0 > 0$ such that, for all sufficiently large real $x$, the interval $(x - x^{0.45}, x]$ contains at least $\kappa_0\, x^{0.45}/\log x$ cyclic numbers. Consequently, for all sufficiently large $n$,
+\begin{equation}\label{eq:gap_bound}
+  c_{n+1} - c_n < c_{n+1}^{0.45} < 2\, c_n^{0.45}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the proof of Theorem~2 of Iwaniec and Laborde \cite[\S 2, p.~39; \S 3, p.~40; \S 5, Lemma~4, p.~44; \S 7, p.~54]{IwaniecLaborde1981}, for $\theta = 0.45$ and $y = x^{0.45}$, the linear sieve level of distribution is $D = x^{(28\theta - 5)/14 - 2\varepsilon} = x^{19/35 - 2\varepsilon}$, and the sifting limit is $z = D^{1/6} = x^{19/210 - \varepsilon/3}$. Taking $\varepsilon > 0$ sufficiently small ensures $z \ge x^{0.09}$ (since $19/210 \approx 0.090476$) and, by continuity of their sieve function $G(b, c)$ (which equals $0.00177\dots > 0$ at $\theta = 0.45$ in \cite[p.~54]{IwaniecLaborde1981}), preserves $G(b, c) - \varepsilon > 0$ with $b + c + 1 = (6 \log x)/\log D$.
+
+Let $P(z) := \prod_{p < z} p$, and choose their smooth weight $0 \le f \le 1$ supported in $(x - x^{0.45}, x]$ with $X := \int f(\xi)\,d\xi \asymp x^{0.45}$ (normalizing $f$ by its bounded maximum preserves the positive main term in $W(\mathcal{A})$ while keeping all remainder terms $O(y x^{-\delta})$). In their weighted sum $W(\mathcal{A})$ \cite[eq.~(3), p.~39]{IwaniecLaborde1981}, the sole positive term is $S(\mathcal{A}, z) = \sum_{\gcd(m, P(z)) = 1} f(m)$ and every subtracted term carries a nonnegative coefficient (since $a = 6$, $1 \le b \le c \le a$, and $2c - b - 1 > 0$), so every integer $m$ receives total weight $w(m) \le 1$ and hence contributes at most $f(m) \le 1$. Moreover, by Laborde's weight inequality \cite{Laborde1979} (cf.\ \cite[Lemma~1, p.~39]{IwaniecLaborde1981}), every \emph{squarefree} integer $m \in (x - x^{0.45}, x]$ (in particular, $m \le x$) with $P^-(m) \ge z$ and $\Omega(m) \ge 3$ receives total weight $w(m) \le 0$. (Non-squarefree integers with $\Omega(m) \ge 3$, such as $p^2 q$, can retain positive weight $\le 1$ because the sieve sums $S(\mathcal{A}_p, \cdot)$ count distinct prime divisors without multiplicity; this is precisely why Case~(a) of Lemma~\ref{lem:noncyclic_P2} bounds \emph{all} non-squarefree integers with $P^-(m) \ge z$ regardless of $\Omega(m)$.) Consequently, every integer $m$ contributing positively to $W(\mathcal{A})$ lies in $(x - x^{0.45}, x]$ with $P^-(m) \ge z \ge x^{0.09}$, contributes at most $1$, and is either non-squarefree or satisfies $\Omega(m) \le 2$; since $1$ and all primes are cyclic, every such $m$ belongs either to $\C \cap (x - x^{0.45}, x]$ or to the set counted by $\mathcal{N}_2^*(x - x^{0.45}, x^{0.45};\, x^{0.09})$. Therefore,
+\[
+  \#\big(\C \cap (x - x^{0.45}, x]\big) + \mathcal{N}_2^*(x - x^{0.45}, x^{0.45};\, x^{0.09})
+  \;\ge\; W(\mathcal{A})
+  \;\ge\; \kappa_1\, \frac{x^{0.45}}{\log x}
+\]
+for an absolute constant $\kappa_1 > 0$ and all sufficiently large $x$.
+
+Applying Lemma~\ref{lem:noncyclic_P2} with $H = x^{0.45}$ and $z = x^{0.09}$ gives
+\begin{align*}
+  \mathcal{N}_2^*(x - x^{0.45}, x^{0.45};\, x^{0.09})
+  &\le 4 x^{0.36} + 4 x^{1/3} + 4 x^{0.45 - 1/3} \\
+  &= O\!\left(x^{0.36}\right)
+   = o\!\left(\frac{x^{0.45}}{\log x}\right).
+\end{align*}
+Subtracting this bound leaves at least $\kappa_0\, x^{0.45}/\log x$ cyclic numbers in $(x - x^{0.45}, x]$ for any $\kappa_0 \in (0, \kappa_1)$ and all sufficiently large $x$.
+
+Finally, let $n$ be sufficiently large so that the preceding lower bound holds at $x = c_{n+1}$ and $\kappa_0\, c_{n+1}^{0.45}/\log c_{n+1} \ge 2$. Then $(c_{n+1} - c_{n+1}^{0.45}, c_{n+1}]$ contains at least two cyclic numbers, one of which must be strictly smaller than $c_{n+1}$ and hence at most $c_n$. Therefore $c_n > c_{n+1} - c_{n+1}^{0.45}$, i.e., $c_{n+1} - c_n < c_{n+1}^{0.45}$. Since every prime is cyclic, Bertrand's postulate gives $c_{n+1} < 2 c_n$, whence $c_{n+1}^{0.45} < 2^{0.45} c_n^{0.45} < 2 c_n^{0.45}$.
+\end{proof}
+
+\begin{remark}
+By \eqref{eq:cn_asymp}, Theorem~\ref{thm:short_interval} yields $d_n = c_{n+1} - c_n = O\big(n^{0.45} (\log\log\log n)^{0.45}\big)$ unconditionally, which improves upon the RH-conditional bound $d_n = o(\sqrt{n}\log^{3/2} n)$ of Campbell and Cohen \cite[Theorem~2]{CampbellCohen2025} by a power of $n$. Any sharper weighted-sieve $P_2$ short-interval method with exponent $\theta \in (1/3, 0.45)$ producing $W(\mathcal{A}) \gg x^{\theta}/\log x$ (supported on $(x - x^\theta, x]$ with weights $\le 1$, vanishing whenever $P^-(m) < z$, and $\le 0$ on squarefree $m \le x$ having $\Omega(m) \ge 3$) and sifting limit $z/\log x \to \infty$ yields $d_n < c_{n+1}^{\theta}$ by the same argument.
+\end{remark}
+
+\begin{corollary}\label{cor:domino}
+The following conjectures of Cohen \cite{Cohen2025} hold:
+\begin{enumerate}
+  \item \emph{Conjecture~46 (generalized power-difference limit for cyclics), strengthened to $t \in (0, 0.55)$:} For every real $t \in (0, 0.55)$ (in particular, every $t \in (0, 1/2]$),
+  \[
+    \lim_{n\to\infty}\left(c_{n+1}^t - c_n^t\right) = 0.
+  \]
+  \item \emph{Conjecture~47 (Visser analog for cyclics, general assertion):} For every $\varepsilon > 0$ (in particular, every $\varepsilon \in (0, 1/2)$), there exists $N(\varepsilon) \in \N$ such that $\sqrt{c_{n+1}} - \sqrt{c_n} < \varepsilon$ for all $n > N(\varepsilon)$.
+  \item \emph{Conjecture~49 (generalized Kosyak--Moree--Sofos--Zhang (KMSZ) analog for cyclics, general assertion):} For every integer $k$, there exists $N(k) \in \N$ such that $c_{n+1} - c_n < \sqrt{c_n} + k$ for all $n > N(k)$.
+  \item \emph{Conjecture~24 ($k$-fold Brocard analog for cyclics):} For every $k \in \N$, there exists a threshold $N_B(k) \in \N$ (denoted $C(k)$ in \cite{Cohen2025}) such that the open interval $(c_n^2, c_{n+1}^2)$ contains at least $k$ cyclic numbers for all $n \ge N_B(k)$.
+  \item \emph{Asymptotic resolutions:} For all sufficiently large $n$, Conjecture~6 (Legendre), Conjecture~7 (Desboves), the existence assertion of Conjecture~19 (Oppermann), Conjecture~23 (Brocard), Conjecture~25 (Schinzel~$P_1$), Conjecture~44 (Andrica), and Conjecture~50 (Carneiro) all hold.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Fix $t \in (0, 0.55)$. For $n$ sufficiently large, the Mean Value Theorem applied to $u \mapsto u^t$ on $[c_n, c_{n+1}]$ and Theorem~\ref{thm:short_interval} give
+\[
+  0 < c_{n+1}^t - c_n^t \le t\, c_n^{t - 1}(c_{n+1} - c_n) < 2t\, c_n^{t - 0.55} \xrightarrow[n \to \infty]{} 0.
+\]
+(2) Immediate from (1) with $t = 1/2$.
+
+(3) Immediate from \eqref{eq:gap_bound}, since $2 c_n^{0.45} - \sqrt{c_n} \to -\infty$ as $n \to \infty$.
+
+(4) For $n \ge 3$, $c_n$ is odd, so $c_{n+1} \ge c_n + 2$ and $c_{n+1}^2 - c_n^2 \ge 4 c_n + 4$. Set $X := c_{n+1}^2 - 1$. Since $c_{n+1} < 2 c_n$, we have $X^{0.45} < c_{n+1}^{0.9} < 2^{0.9} c_n^{0.9} = o(4 c_n)$. Hence, for all sufficiently large $n$, $(X - X^{0.45}, X] \subset (c_n^2, c_{n+1}^2)$, and by Theorem~\ref{thm:short_interval} this subinterval contains at least $\kappa_0 X^{0.45}/\log X \gg c_n^{0.9}/\log c_n \to \infty$ cyclic numbers.
+
+(5) For any sufficiently large $n$, setting $X_1 = n^2 - 1$ and $X_2 = n^2 + n - 1$ gives $(X_1 - X_1^{0.45}, X_1] \subset (n^2 - n, n^2)$ and $(X_2 - X_2^{0.45}, X_2] \subset (n^2, n^2 + n)$, since $(n+1)^{0.9} = o(n)$. By Theorem~\ref{thm:short_interval}, each half-interval contains $\gg n^{0.9}/\log n \to \infty$ cyclic numbers, which establishes Conjectures~6, 7, and the existence part of Conjecture~19 for all sufficiently large $n$. Conjecture~23 follows from (4) with $k = 6$; Conjecture~25 from (3) with $k = 0$; Conjecture~44 from (2) with $\varepsilon = 1$; and Conjecture~50 from \eqref{eq:gap_bound} since $2 c_n^{0.45} < \frac{22}{25}\sqrt{c_n}\log c_n$ for all large $n$.
+\end{proof}
+
+\begin{remark}
+In \cite[Conjecture~20]{Cohen2025} ($k$-fold Oppermann conjecture for cyclics), the printed statement asks for $k$ cyclic numbers in $[n^2 - n, n^2]$ and $k$ \emph{prime} numbers in $[n^2, n^2 + n]$ (apparently a typographical slip for ``cyclic numbers''). The proof of Corollary~\ref{cor:domino}(5) establishes the general existential assertion of the cyclic-cyclic version for every $k \in \N$.
+\end{remark}
+
+
+\section{Unconditional additive inequalities for all \texorpdfstring{$n$}{n}}\label{sec:additive}
+
+Because $\Prime \subset \C$, classical explicit theorems on primes in intervals $(x, \alpha x]$ immediately yield completely explicit, unconditional resolutions of Cohen's additive Conjectures~54 and~56 for every $n$.
+
+\begin{theorem}[Resolution of Conjecture~54 of \cite{Cohen2025}]\label{thm:Ishikawa}
+For every integer $n > 2$,
+\[
+  c_n + c_{n+1} > c_{n+2}.
+\]
+\end{theorem}
+
+\begin{proof}
+By a theorem of Nagura \cite{Nagura1952}, for every real $x \ge 25$, the interval $(x, \frac{6}{5}x]$ contains at least one prime, and hence at least one cyclic number. Since $c_{12} = 29 \ge 25$, for every $n \ge 12$ we have $c_{n+1} \le \frac{6}{5} c_n$ and $c_{n+2} \le \frac{6}{5} c_{n+1} \le \frac{36}{25} c_n = 1.44\, c_n < 2 c_n < c_n + c_{n+1}$.
+
+The remaining nine cases $3 \le n \le 11$ are checked directly from $(c_3, \dots, c_{13}) = (3,\allowbreak 5,\allowbreak 7,\allowbreak 11,\allowbreak 13,\allowbreak 15,\allowbreak 17,\allowbreak 19,\allowbreak 23,\allowbreak 29,\allowbreak 31)$:
+\begin{align*}
+  3+5&>7, & 5+7&>11, & 7+11&>13, & 11+13&>15, & 13+15&>17, \\
+  15+17&>19, & 17+19&>23, & 19+23&>29, & 23+29&>31.
+\end{align*}
+This completes the proof.
+\end{proof}
+
+\begin{theorem}[Resolution of Conjecture~56 of \cite{Cohen2025}]\label{thm:sum3vs2}
+For every integer $n > 9$,
+\[
+  c_n + c_{n+1} + c_{n+2} > c_{n+3} + c_{n+4}.
+\]
+\end{theorem}
+
+\begin{proof}
+By a theorem of Rohrbach and Weis \cite{RohrbachWeis1964}, for every real $x \ge 118$, the interval $(x, \frac{14}{13}x]$ contains at least one prime, and hence at least one cyclic number. Since $c_{44} = 119 \ge 118$, repeated application yields $c_{n+k} \le \left(\frac{14}{13}\right)^k c_n$ for every $n \ge 44$ and $k \in \{1, 2, 3, 4\}$. Consequently, for all $n \ge 44$,
+\[
+  c_{n+3} + c_{n+4}
+  \le \left[\left(\frac{14}{13}\right)^3 + \left(\frac{14}{13}\right)^4\right] c_n
+  = \frac{74{,}088}{28{,}561}\, c_n
+  < 2.60\, c_n
+  < 3 c_n
+  < c_n + c_{n+1} + c_{n+2}.
+\]
+The remaining $34$ cases $10 \le n \le 43$ are verified explicitly in Table~\ref{tab:sum3vs2}, where $\mathrm{LHS}(n) := c_n + c_{n+1} + c_{n+2}$ and $\mathrm{RHS}(n) := c_{n+3} + c_{n+4}$ satisfy $\mathrm{LHS}(n) - \mathrm{RHS}(n) \ge 7$ throughout.
+\end{proof}
+
+\begin{table}[htb]
+\centering
+\scriptsize
+\begin{tabular}{@{}rrrrr@{\qquad}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$n$ & $c_n$ & LHS & RHS & Diff & $n$ & $c_n$ & LHS & RHS & Diff & $n$ & $c_n$ & LHS & RHS & Diff \\
+\midrule
+10 & 19 & 71 & 64 & 7 & 22 & 59 & 185 & 136 & 49 & 34 & 89 & 275 & 198 & 77 \\
+11 & 23 & 83 & 68 & 15 & 23 & 61 & 193 & 140 & 53 & 35 & 91 & 283 & 204 & 79 \\
+12 & 29 & 93 & 72 & 21 & 24 & 65 & 201 & 144 & 57 & 36 & 95 & 293 & 210 & 83 \\
+13 & 31 & 99 & 78 & 21 & 25 & 67 & 207 & 150 & 57 & 37 & 97 & 301 & 216 & 85 \\
+14 & 33 & 105 & 84 & 21 & 26 & 69 & 213 & 156 & 57 & 38 & 101 & 311 & 222 & 89 \\
+15 & 35 & 113 & 90 & 23 & 27 & 71 & 221 & 162 & 59 & 39 & 103 & 319 & 228 & 91 \\
+16 & 37 & 121 & 98 & 23 & 28 & 73 & 229 & 168 & 61 & 40 & 107 & 329 & 234 & 95 \\
+17 & 41 & 131 & 104 & 27 & 29 & 77 & 239 & 172 & 67 & 41 & 109 & 337 & 242 & 95 \\
+18 & 43 & 141 & 112 & 29 & 30 & 79 & 247 & 176 & 71 & 42 & 113 & 347 & 250 & 97 \\
+19 & 47 & 151 & 120 & 31 & 31 & 83 & 255 & 180 & 75 & 43 & 115 & 357 & 258 & 99 \\
+20 & 51 & 163 & 126 & 37 & 32 & 85 & 261 & 186 & 75 & & & & & \\
+21 & 53 & 173 & 132 & 41 & 33 & 87 & 267 & 192 & 75 & & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive verification of Conjecture~56 ($c_n + c_{n+1} + c_{n+2} > c_{n+3} + c_{n+4}$) for $10 \le n \le 43$.}
+\label{tab:sum3vs2}
+\end{table}
+
+
+\section{Disproof and rectification of the cyclic Panaitopol conjecture}\label{sec:panaitopol}
+
+Panaitopol \cite{Panaitopol1998} proved that for primes, $p_{mn} < p_m p_n$ whenever $1 \le m \le n$, except for $(m, n) = (3, 4)$ and $(4, 4)$. By analogy, Cohen \cite[Conjecture~59]{Cohen2025} conjectured that for all integers $3 \le m \le n$, one has $c_{mn} < c_m c_n$ unless $(m, n) = (3, 3)$ or $(m, n) = (5, h)$ with $h \in \{5, 6, 7, 8, 9, 10\}$, in which cases the reverse strict inequality holds.
+
+This conjecture fails drastically at $m = 3$ (where $c_3 = 3 = m$), overlooks eight exceptions at $m = 4$, and has equality rather than strict reverse inequality at $(5, 7)$. The sharp threshold occurs between $m = 3$ and $m = 4$.
+
+\begin{theorem}[Disproof and rectification of Conjecture~59 of \cite{Cohen2025}]\label{thm:Panaitopol}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Infinitely many counterexamples for $m = 3$:} For every integer $r \ge 1$, the geometric progression $\{3^k r\}_{k \ge 0}$ contains infinitely many integers $n$ satisfying $c_{3n} > c_3 c_n$. In particular, Conjecture~59 is false already at $(m, n) = (3, 4)$ (where $c_{12} = 29 > 15 = c_3 c_4$), and computationally $c_{3n} > 3 c_n$ holds for all $484{,}519$ integers $n \in [3, 484{,}521]$.
+  \item \emph{Eight missed exceptions for $m = 4$ and equality at $(5, 7)$:} For every integer $h$ with $4 \le h \le 11$, the reverse inequality $c_{4h} > c_4 c_h$ holds (Table~\ref{tab:panaitopol}). Moreover, $c_{35} = 91 = 7 \cdot 13 = c_5 c_7$, refuting the strict reverse inequality claimed for $(5, 7)$.
+  \item \emph{Rectified finiteness theorem for $m \ge 4$:} There exists an integer $N_0$ such that $c_{mn} < c_m c_n$ holds for all integers $4 \le m \le n$ with $n \ge N_0$. In particular, there are at most finitely many pairs $(m, n)$ with $4 \le m \le n$ violating $c_{mn} < c_m c_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix $r \ge 1$ and suppose for contradiction that there exists $K \ge 0$ such that $c_{3 \cdot (3^k r)} \le c_3 c_{3^k r} = 3 c_{3^k r}$ for all $k \ge K$. By induction on $j \ge 0$, we obtain $c_{3^{K+j} r} \le 3^j c_{3^K r}$, and dividing by $3^{K+j} r$ yields
+\[
+  \frac{c_{3^{K+j} r}}{3^{K+j} r} \;\le\; \frac{c_{3^K r}}{3^K r} \qquad \text{for all } j \ge 0.
+\]
+This contradicts \eqref{eq:cn_asymp}, since $c_N/N \sim e^{\gamma} \log\log\log N \to \infty$ as $N \to \infty$. Thus $c_{3n} > c_3 c_n$ occurs infinitely often along $\{3^k r\}_{k \ge 0}$. Direct evaluation gives $c_{12} = 29 > 15 = c_3 c_4$, and the finite range $3 \le n \le 484{,}521$ is verified computationally as noted in Section~\ref{sec:comp}.
+
+(2) Since $c_4 = 5$, $c_5 = 7$, $c_7 = 13$, and $c_{35} = 91$, direct inspection yields Table~\ref{tab:panaitopol} and $c_{35} = c_5 c_7$.
+
+(3) Since $c_1 = 1$, $c_2 = 2$, and every $c_j$ with $j \ge 3$ is an odd integer $\ge 3$, we have $c_j \ge 2j - 3$ for all $j \ge 3$. Consequently:
+\begin{itemize}
+  \item for $m = 4$, $m / c_m = 4/5$;
+  \item for $m \ge 5$, $4 c_m \ge 8m - 12 = 5m + (3m - 12) > 5m$, so $m / c_m < 4/5$.
+\end{itemize}
+Thus $m / c_m \le 4/5$ uniformly for all $m \ge 4$.
+
+By \eqref{eq:cn_asymp}, there exists $N_0 \ge 16$ (since $16 > e^e \approx 15.154$, we have $\log\log\log k > 0$ for all $k \ge 16$) such that for all $k \ge N_0$,
+\[
+  0.95\, e^{\gamma} k \log\log\log k \;\le\; c_k \;\le\; 1.05\, e^{\gamma} k \log\log\log k,
+\]
+and such that $\frac{\log\log\log(n^2)}{\log\log\log n} \le 1.05$ for all $n \ge N_0$ (as $\log\log(n^2) = \log\log n + \log 2$, the ratio tends to $1$). For every pair $(m, n)$ with $4 \le m \le n$ and $n \ge N_0$, we have $N_0 \le n < mn \le n^2$, and therefore
+\[
+  \frac{c_{mn}}{c_m c_n}
+  = \frac{m}{c_m} \cdot \frac{c_{mn}/(mn)}{c_n/n}
+  \le \frac{4}{5} \cdot \frac{1.05\,\log\log\log(n^2)}{0.95\,\log\log\log n}
+  \le \frac{4}{5} \cdot \frac{1.05^2}{0.95}
+  < 0.93 < 1.
+\]
+Hence $c_{mn} < c_m c_n$ for all $4 \le m \le n$ with $n \ge N_0$, leaving at most finitely many exceptions.
+\end{proof}
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$h$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+\midrule
+$c_{4h}$ & 37 & 51 & 65 & 73 & 85 & 95 & 107 & 119 \\
+$c_4 c_h = 5 c_h$ & 25 & 35 & 55 & 65 & 75 & 85 & 95 & 115 \\
+\bottomrule
+\end{tabular}
+\caption{The eight exceptions $(4, h)$ ($4 \le h \le 11$) to $c_{mn} < c_m c_n$ overlooked in \cite[Conjecture~59]{Cohen2025}. At $h = 12$, $c_{48} = 133 < 145 = 5 c_{12}$.}
+\label{tab:panaitopol}
+\end{table}
+
+\begin{remark}
+An exhaustive computational check over all pairs $4 \le m \le n$ with $mn \le 1{,}453{,}565$ (covering all $c_{mn} \le 5 \times 10^6$) finds no exceptions to $c_{mn} < c_m c_n$ other than the $14$ pairs $(4, h)$ ($4 \le h \le 11$) and $(5, h)$ ($5 \le h \le 10$), including the equality $c_{35} = c_5 c_7$ at $(5, 7)$ noted in Theorem~\ref{thm:Panaitopol}(2). It is natural to conjecture that these $14$ pairs are the complete list of exceptions to $c_{mn} < c_m c_n$ for $4 \le m \le n$, while $c_{3n} > 3 c_n$ holds for all $n \ge 3$.
+\end{remark}
+
+
+\section{Proofs of the Vrba and Hassani limiting ratios}\label{sec:limits}
+
+\begin{theorem}[Resolutions of Conjectures~60 and~61 of \cite{Cohen2025}]\label{thm:VrbaHassani}
+The cyclic numbers satisfy
+\begin{equation}\label{eq:VrbaHassani}
+  \lim_{n\to\infty} \frac{c_n}{\left(\prod_{j=1}^n c_j\right)^{1/n}} = e
+  \qquad \text{and} \qquad
+  \lim_{n\to\infty} \frac{(c_1 + \cdots + c_n)/n}{\left(\prod_{j=1}^n c_j\right)^{1/n}} = \frac{e}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $16 > e^e \approx 15.154$, we have $\log\log\log t > 0$ for every $t \ge 16$. Define $h(t) := \log(\log\log\log t)$ on $[16, \infty)$; then $h$ is smooth and strictly increasing, with
+\[
+  h'(t) = \frac{1}{t \log t \log\log t \log\log\log t}.
+\]
+By \eqref{eq:cn_asymp}, we may write $\log c_j = \gamma + \log j + h(j) + \eta_j$ for all $j \ge 16$, where $\eta_j \to 0$ as $j \to \infty$. Consider
+\[
+  E_n := \log c_n - \frac{1}{n}\sum_{j=1}^n \log c_j.
+\]
+Separating the finite prefix $1 \le j \le 15$, which contributes $O((1 + |h(n)|)/n) \to 0$, we obtain
+\[
+  E_n = \left(\log n - \frac{1}{n}\sum_{j=1}^n \log j\right)
+      + \frac{1}{n}\sum_{j=16}^n \big(h(n) - h(j)\big)
+      + \left(\eta_n - \frac{1}{n}\sum_{j=16}^n \eta_j\right)
+      + o(1).
+\]
+We evaluate each term as $n \to \infty$:
+\begin{enumerate}
+  \item By Stirling's formula, $\sum_{j=1}^n \log j = \log(n!) = n\log n - n + O(\log n)$, so the first term converges to $1$.
+  \item Because $\eta_j \to 0$, Ces\`aro's mean theorem gives $\frac{1}{n}\sum_{j=16}^n \eta_j \to 0$, so the third term converges to $0$.
+  \item Since $h$ is increasing on $[16, n]$, for each $j \in \{17, \dots, n\}$ we have $h(n) - h(j) \le \int_{j-1}^{j} (h(n) - h(t))\,dt$. Summing and integrating by parts yields
+  \begin{align*}
+    0 \le \sum_{j=16}^n \big(h(n) - h(j)\big)
+    &\le \big(h(n) - h(16)\big) + \int_{16}^n \big(h(n) - h(t)\big)\,dt \\
+    &= \big(h(n) - h(16)\big) - 16\big(h(n) - h(16)\big) + \int_{16}^n t\, h'(t)\,dt \\
+    &\le \int_{16}^n \frac{dt}{\log t \log\log t \log\log\log t}.
+  \end{align*}
+  Since the integrand tends to $0$ as $t \to \infty$, dividing by $n$ gives $\frac{1}{n}\sum_{j=16}^n (h(n) - h(j)) \to 0$.
+\end{enumerate}
+Consequently $E_n \to 1$, and exponentiating gives $c_n / (\prod_{j=1}^n c_j)^{1/n} = e^{E_n} \to e$, proving Conjecture~60.
+
+Finally, by \cite[Theorem~1]{Cohen2025} (see also \cite[Theorem~1]{CampbellCohen2025}), the arithmetic mean of the first $n$ cyclic numbers satisfies $(c_1 + \cdots + c_n)/(n c_n) \to 1/2$. Multiplying this limit by the first limit in \eqref{eq:VrbaHassani} immediately yields the second limit $e/2$, proving Conjecture~61.
+\end{proof}
+
+
+\section{Formal verification and computational reproducibility}\label{sec:comp}
+
+All original proofs and finite base-case checks in this paper have been formally verified in Lean~4 with Mathlib (version \texttt{v4.37.0-rc1}), using neither \texttt{sorry}, nor custom axioms, nor \texttt{native\_decide}. An axiom audit confirms that every formalized theorem relies exclusively on the three standard foundational axioms of Lean~4 (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Specifically, Szele's arithmetic equivalence, Bertrand's bound $c_{n+1} < 2 c_n$, the exact prefix $c_1, \dots, c_{48} \le 133$, all $9$ base cases of Theorem~\ref{thm:Ishikawa}, all $34$ entries of Table~\ref{tab:sum3vs2}, all entries of Table~\ref{tab:panaitopol} and the $(5, 7)$ equality, the uniform bound $m/c_m \le 4/5$, Lemma~\ref{lem:noncyclic_P2}, and the combinatorial partition of the sieve survivor set are proved completely from scratch inside Lean~4. Theorems~\ref{thm:short_interval}, \ref{thm:Ishikawa}, \ref{thm:sum3vs2}, \ref{thm:Panaitopol}, and~\ref{thm:VrbaHassani} and Corollary~\ref{cor:domino} are formally deduced from explicit hypotheses encoding the cited published theorems of Iwaniec and Laborde \cite{IwaniecLaborde1981} (via Laborde \cite{Laborde1979}), Nagura \cite{Nagura1952}, Rohrbach and Weis \cite{RohrbachWeis1964}, Erd\H{o}s \cite{Erdos1948}, and Cohen \cite[Theorem~1]{Cohen2025}.
+
+In addition, the extended numerical explorations up to $5 \times 10^6$ (the exhaustive check of $c_{3n} > 3 c_n$ for $3 \le n \le 484{,}521$, the check of $c_{mn} < c_m c_n$ for $4 \le m \le n$ with $mn \le 1{,}453{,}565$, and direct numerical checks of Lemma~\ref{lem:noncyclic_P2} up to $x = 5 \times 10^6$) were performed in Python using an exact smallest-prime-factor sieve of Szele's criterion.
+
+\medskip
+\noindent\emph{AI-assistance disclosure.} Large language models were used to assist with proof exploration, literature verification, and drafting of the LaTeX and Lean~4 files; all original proofs and finite base cases were independently verified by the Lean~4 kernel and cross-checked against the primary published references.
+
+
+\begin{thebibliography}{15}
+
+\bibitem{CampbellCohen2025}
+J. M. Campbell and J. E. Cohen,
+Cyclic numbers and gaps,
+{\em Integers} {\bf 25} (2025), \#A23.
+
+\bibitem{Cohen2025}
+J. E. Cohen,
+Conjectures about primes and cyclic numbers,
+{\em J. Integer Seq.} {\bf 28} (2025), Article 25.4.7.
+
+\bibitem{Erdos1948}
+P. Erd\H{o}s,
+Some asymptotic formulas in number theory,
+{\em J. Indian Math. Soc. (N.S.)} {\bf 12} (1948), 75--78.
+
+\bibitem{HalberstamHeathBrownRichert1981}
+H. Halberstam, D. R. Heath-Brown, and H.-E. Richert,
+Almost-primes in short intervals,
+in {\em Recent Progress in Analytic Number Theory}, Vol.~1,
+Academic Press, 1981, pp.~69--101.
+
+\bibitem{Ibarra2026}
+J. A. Ibarra,
+A counterexample to a subadditivity conjecture of Cohen for Sophie Germain cyclic numbers,
+preprint, 2026, \url{https://arxiv.org/abs/2607.09793}.
+
+\bibitem{IwaniecLaborde1981}
+H. Iwaniec and M. Laborde,
+$P_2$ in short intervals,
+{\em Ann. Inst. Fourier (Grenoble)} {\bf 31} (4) (1981), 37--56.
+
+\bibitem{Laborde1979}
+M. Laborde,
+Buchstab's sifting weights,
+{\em Mathematika} {\bf 26} (2) (1979), 250--257.
+
+\bibitem{Nagura1952}
+J. Nagura,
+On the interval containing at least one prime number,
+{\em Proc. Japan Acad.} {\bf 28} (4) (1952), 177--181.
+
+\bibitem{OEIS}
+OEIS Foundation Inc.,
+{\em The On-Line Encyclopedia of Integer Sequences},
+published electronically at \url{https://oeis.org}, 2026.
+
+\bibitem{Panaitopol1998}
+L. Panaitopol,
+On the inequality $p_a p_b > p_{ab}$,
+{\em Bull. Math. Soc. Sci. Math. Roumanie (N.S.)} {\bf 41} (1998), 135--139.
+
+\bibitem{Pollack2022}
+P. Pollack,
+Numbers which are orders only of cyclic groups,
+{\em Proc. Amer. Math. Soc.} {\bf 150} (2) (2022), 515--524.
+
+\bibitem{Pomerance2026}
+C. Pomerance,
+Patterns for cyclic numbers,
+{\em Integers} {\bf 26A} (2026), \#A20.
+
+\bibitem{RohrbachWeis1964}
+H. Rohrbach and J. Weis,
+Zum finiten Fall des Bertrandschen Postulats,
+{\em J. Reine Angew. Math.} {\bf 214/215} (1964), 432--440;
+corrigendum, {\em ibid.} {\bf 216} (1964), 220.
+
+\bibitem{Szele1947}
+T. Szele,
+\"{U}ber die endlichen Ordnungszahlen, zu denen nur eine Gruppe geh\"{o}rt,
+{\em Comment. Math. Helv.} {\bf 20} (1947), 265--267.
+
+\end{thebibliography}
+
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent 2020 {\it Mathematics Subject Classification}:
+Primary 11N25; Secondary 11N05, 11N36, 11A25.
+
+\noindent \emph{Keywords:} cyclic number, short interval, almost prime, sieve method, Panaitopol inequality, Vrba limit.
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent (Concerned with sequences
+\seqnum{A000040} and \seqnum{A003277}.)
+
+\bigskip
+\hrule
+\bigskip
+
+\end{document}
