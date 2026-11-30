@@ -9,17 +9,13 @@ This repository contains the manuscript, **Lean 4 + Mathlib** formal verificatio
 ## Main Mathematical Results
 
 1. **Unconditional cyclic numbers in short intervals (Lemma 1 & Theorem 2):**
-   - **Lemma 1 (100% elementary, formalized unconditionally in Lean 4):** For $`x \ge 10`$, $`1 \le H \le x/2`$, and $`z \ge 2`$, the count $`\mathcal{N}_2^*(x - H, H; z)`$ of integers $`m \in (x - H, x]`$ with $`P^-(m) \ge z`$ that are either non-squarefree or squarefree non-cyclic $`P_2`$ numbers satisfies:
+   - **Lemma 1 (100% elementary, formalized unconditionally in Lean 4):** For $`x \ge 10`$, $`1 \le H \le x/2`$, and $`z \ge 2`$, the count $`\mathcal{N}_2^*(x - H, H; z)`$ of integers $`m \in (x - H, x]`$ with $`P^-(m) \ge z`$ that are either non-squarefree or squarefree non-cyclic $`P_2`$ numbers satisfies
 
-     ```math
-     \mathcal{N}_2^*(x - H, H; z) \le \frac{4H}{z} + 4x^{1/3} + 4Hx^{-1/3}.
-     ```
+     $`\displaystyle \mathcal{N}_2^*(x - H, H; z) \le \frac{4H}{z} + 4x^{1/3} + 4Hx^{-1/3}.`$
 
-   - **Theorem 2:** Combining Lemma 1 with the weighted sieve of Iwaniec and Laborde (1981) (via Laborde 1979) yields an absolute constant $`\kappa_0 > 0`$ such that every interval $`(x - x^{0.45}, x]`$ contains at least $`\kappa_0 x^{0.45}/\log x`$ cyclic numbers for all sufficiently large $`x`$, and hence:
+   - **Theorem 2:** Combining Lemma 1 with the weighted sieve of Iwaniec and Laborde (1981) (via Laborde 1979) yields an absolute constant $`\kappa_0 > 0`$ such that every interval $`(x - x^{0.45}, x]`$ contains at least $`\kappa_0 x^{0.45}/\log x`$ cyclic numbers for all sufficiently large $`x`$, and hence
 
-     ```math
-     c_{n+1} - c_n < c_{n+1}^{0.45} < 2 c_n^{0.45}
-     ```
+     $`\displaystyle c_{n+1} - c_n < c_{n+1}^{0.45} < 2 c_n^{0.45}`$
 
      for all sufficiently large $`n`$ — unconditionally improving the RH-conditional $`o(\sqrt{n}\log^{3/2} n)`$ bound of Campbell and Cohen (2025) strictly below the square-root barrier.
 
